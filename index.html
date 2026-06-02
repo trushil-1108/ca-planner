@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA Inter Test Series — Trushil's Study Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090f;--bg2:#0d1117;--bg3:#111827;--bg4:#1a2235;--bg5:#1e2a40;
+  --accent:#4f7cff;--accent2:#7c5cff;
+  --green:#22c97a;--amber:#f59e0b;--red:#ef4444;--purple:#a78bfa;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#475569;
+  --border:#1e293b;--border2:#263348;
+  --card-bg:#0f1623;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{background:rgba(13,17,23,0.95);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;background:linear-gradient(135deg,#4f7cff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo span{font-size:11px;color:var(--text2);-webkit-text-fill-color:var(--text2);display:block;font-family:'DM Sans',sans-serif;font-weight:400;margin-top:-2px}
+.nav-links{display:flex;gap:4px}
+.nav-link{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;border:none;background:transparent}
+.nav-link:hover{background:var(--bg4);color:var(--text)}
+.nav-link.active{background:rgba(79,124,255,.15);color:var(--accent)}
+.nav-admin{padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;background:var(--bg4);color:var(--text2);cursor:pointer;border:1px solid var(--border2);transition:all .2s}
+.nav-admin:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PAGES */
+.page{display:none;padding:32px}
+.page.active{display:block}
+
+/* HERO */
+.hero{text-align:center;padding:60px 32px 40px;max-width:700px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.25);padding:5px 14px;border-radius:20px;font-size:12px;color:#93b4ff;margin-bottom:24px}
+.hero-badge span{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#4f7cff,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:15px;color:var(--text2);line-height:1.7;max-width:480px;margin:0 auto 32px}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:32px;padding-top:32px;border-top:1px solid var(--border)}
+.hero-stat .val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}
+.hero-stat .lbl{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* SECTION */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.section-sub{font-size:12px;color:var(--text2)}
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+
+/* ANNOUNCEMENT */
+.announcement-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px;transition:border-color .2s}
+.announcement-card:hover{border-color:var(--border2)}
+.ann-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ann-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0}
+.badge-urgent{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.badge-info{background:rgba(79,124,255,.15);color:#93b4ff;border:1px solid rgba(79,124,255,.25)}
+.badge-result{background:rgba(34,201,122,.15);color:#4ade80;border:1px solid rgba(34,201,122,.25)}
+.ann-title{font-size:14px;font-weight:600;flex:1;line-height:1.4}
+.ann-body{font-size:13px;color:var(--text2);line-height:1.6}
+.ann-footer{display:flex;align-items:center;gap:16px;margin-top:12px;font-size:11px;color:var(--text3)}
+
+/* UPDATES FEED */
+.update-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;display:flex;gap:14px;transition:border-color .2s}
+.update-card:hover{border-color:var(--border2)}
+.update-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;font-family:'Syne',sans-serif}
+.update-body{flex:1}
+.update-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.update-name{font-size:13px;font-weight:600}
+.update-test{font-size:11px;background:rgba(79,124,255,.12);color:#93b4ff;padding:2px 8px;border-radius:4px;border:1px solid rgba(79,124,255,.2)}
+.update-time{font-size:11px;color:var(--text3);margin-left:auto}
+.update-text{font-size:13px;color:var(--text2);line-height:1.6}
+.score-pill{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.score-high{background:rgba(34,201,122,.12);color:#4ade80;border:1px solid rgba(34,201,122,.2)}
+.score-mid{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.score-low{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+
+/* PLANNER TABLE */
+.planner-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#0d1420;padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+td{padding:11px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.phase-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px}
+.p1{background:rgba(79,124,255,.12);color:#93b4ff}
+.p2{background:rgba(34,201,122,.12);color:#4ade80}
+.p3{background:rgba(245,158,11,.12);color:#fbbf24}
+.p4{background:rgba(167,139,250,.12);color:#c4b5fd}
+.status-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.s-pending{background:rgba(71,85,105,.2);color:var(--text2);border:1px solid var(--border2)}
+.s-done{background:rgba(34,201,122,.12);color:#4ade80;border:1px solid rgba(34,201,122,.2)}
+.s-today{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.day-badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--bg4);color:var(--text2)}
+
+/* ADMIN */
+.admin-login{max-width:380px;margin:60px auto;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:32px}
+.admin-login h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px}
+.admin-login p{font-size:13px;color:var(--text2);margin-bottom:28px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-group select option{background:var(--bg3)}
+.btn-full{width:100%;padding:11px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,#4f7cff,#7c5cff);color:#fff}
+.btn-primary:hover{opacity:.88}
+.btn-secondary{background:var(--bg4);color:var(--text2);border:1px solid var(--border2);margin-top:8px}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.admin-stat{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:16px}
+.admin-stat .a-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent)}
+.admin-stat .a-lbl{font-size:12px;color:var(--text2);margin-top:2px}
+.admin-panel{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px}
+.admin-panel h3{font-size:14px;font-weight:600;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.success-msg{background:rgba(34,201,122,.1);border:1px solid rgba(34,201,122,.25);border-radius:8px;padding:12px 16px;font-size:13px;color:#4ade80;margin-top:12px;display:none}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:48px 24px;color:var(--text2)}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:.4}
+.empty p{font-size:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo">CA Inter Series<span>Trushil's Study Group</span></div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-link" onclick="showPage('updates',this)">Daily Updates</button>
+    <button class="nav-link" onclick="showPage('planner',this)">Test Planner</button>
+    <button class="nav-link" onclick="showPage('scores',this)">Scores</button>
+  </div>
+  <button class="nav-admin" onclick="showPage('admin',this)">&#9881; Admin</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge"><span></span> Group Active — 27 Tests Planned</div>
+    <h1>CA Intermediate<br><em>Test Series 2025</em></h1>
+    <p>Track daily tests, share scores, stay consistent. Built for our study group — 2 tests every week, every subject covered.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val" id="stat-done">0</div><div class="lbl">Tests Done</div></div>
+      <div class="hero-stat"><div class="val">27</div><div class="lbl">Total Tests</div></div>
+      <div class="hero-stat"><div class="val">14</div><div class="lbl">Weeks</div></div>
+      <div class="hero-stat"><div class="val" id="stat-members">5</div><div class="lbl">Members</div></div>
+    </div>
+  </div>
+  <hr class="divider">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="section-head">
+      <div class="section-title">&#128226; Announcements</div>
+    </div>
+    <div id="home-announcements">
+      <div class="announcement-card">
+        <div class="ann-top">
+          <div class="ann-title">Welcome to CA Inter Test Series 2025!</div>
+          <div class="ann-badge badge-info">Info</div>
+        </div>
+        <div class="ann-body">This platform is for tracking our group's test progress. 2 tests per week — Tuesday & Sunday. Check the Test Planner tab for the full schedule. Post your scores in Daily Updates after every test.</div>
+        <div class="ann-footer"><span>&#128197; Posted today</span><span>Admin</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY UPDATES PAGE -->
+<div id="page-updates" class="page">
+  <div style="max-width:700px;margin:0 auto">
+    <div class="section-head">
+      <div><div class="section-title">Daily Test Updates</div><div class="section-sub">Share your score after every test</div></div>
+    </div>
+    <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:24px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--text2)">Post Your Update</div>
+      <div class="form-group"><label>Your Name</label><input type="text" id="upd-name" placeholder="e.g. Trushil K."></div>
+      <div class="form-group"><label>Test</label>
+        <select id="upd-test">
+          <option>Test 01 — Advanced Accounting (Week 1)</option>
+          <option>Test 02 — Corporate & Other Laws (Week 1)</option>
+          <option>Test 03 — Taxation Section A (Week 2)</option>
+          <option>Test 04 — Advanced Accounting (Week 2)</option>
+          <option>Test 05 — Corporate & Other Laws (Week 3)</option>
+          <option>Test 06 — Taxation Section A (Week 3)</option>
+          <option>Test 07 — Advanced Accounting (Week 4)</option>
+          <option>Test 08 — Corporate & Other Laws (Week 4)</option>
+          <option>Test 09 — Taxation Section A (Week 5)</option>
+          <option>Test 10 — Cost & Management A/c (Week 5)</option>
+          <option>Test 11 — Auditing & Ethics (Week 6)</option>
+          <option>Test 12 — Taxation Section B GST (Week 6)</option>
+          <option>Test 13 — Cost & Management A/c (Week 7)</option>
+          <option>Test 14 — Auditing & Ethics (Week 7)</option>
+          <option>Test 15 — Taxation Section B GST (Week 8)</option>
+          <option>Test 16 — Cost & Management A/c (Week 8)</option>
+          <option>Test 17 — Auditing & Ethics (Week 9)</option>
+          <option>Test 18 — Taxation Section B GST (Week 9)</option>
+          <option>Test 19 — Financial Management (Week 10)</option>
+          <option>Test 20 — Corporate & Other Laws (Week 10)</option>
+          <option>Test 21 — Strategic Management (Week 11)</option>
+          <option>Test 22 — Financial Management (Week 11)</option>
+          <option>Test 23 — Auditing & Tax Wrap (Week 12)</option>
+          <option>Test 24 — Strategic Management (Week 12)</option>
+          <option>Test 25 — Group 1 Mega Mock (Week 13)</option>
+          <option>Test 26 — Group 2 Mega Mock (Week 13)</option>
+          <option>Test 27 — All 6 Subjects Grand Final (Week 14)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Score / Marks</label><input type="text" id="upd-score" placeholder="e.g. 68/100 or 72%"></div>
+      <div class="form-group"><label>Your Note (optional)</label><textarea id="upd-note" placeholder="How did it go? Any topics to revise?"></textarea></div>
+      <button class="btn-full btn-primary" onclick="postUpdate()">Post Update</button>
+      <div class="success-msg" id="upd-success">&#10003; Update posted!</div>
+    </div>
+    <div id="updates-feed">
+      <div class="update-card">
+        <div class="update-avatar" style="background:linear-gradient(135deg,#4f7cff,#7c5cff)">TK</div>
+        <div class="update-body">
+          <div class="update-header"><span class="update-name">Trushil K.</span><span class="update-test">Test 01 — Adv. Accounting</span><span class="update-time">Today</span></div>
+          <div class="update-text">Completed! AS 1, 3, 17 were straightforward. Need to revise AS 18 and 20 again — presentation AS is tricky.</div>
+          <div class="score-pill score-high">&#9650; 74/100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEST PLANNER PAGE -->
+<div id="page-planner" class="page">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="section-head">
+      <div><div class="section-title">27-Test Planner</div><div class="section-sub">2 tests per week — Tuesday & Sunday</div></div>
+    </div>
+    <div class="planner-wrap">
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Week</th><th>Test</th><th>Day</th><th>Subject</th><th>Topics</th><th>Status</th></tr>
+        </thead>
+        <tbody id="planner-body">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SCORES PAGE -->
+<div id="page-scores" class="page">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="section-head">
+      <div class="section-title">Score Board</div>
+    </div>
+    <div id="scores-board">
+      <div class="empty"><div class="empty-icon">&#128202;</div><p>No scores posted yet. Be the first to post an update!</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="page-admin" class="page">
+  <div id="admin-login-wrap">
+    <div class="admin-login">
+      <h2>Admin Panel</h2>
+      <p>Enter password to manage the platform.</p>
+      <div class="form-group"><label>Password</label><input type="password" id="admin-pass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+      <button class="btn-full btn-primary" onclick="adminLogin()">Login</button>
+      <div id="login-err" style="font-size:12px;color:#f87171;margin-top:10px;display:none">Wrong password. Try again.</div>
+    </div>
+  </div>
+  <div id="admin-panel-wrap" style="display:none;max-width:800px;margin:0 auto">
+    <div class="section-head">
+      <div class="section-title">Admin Panel</div>
+      <button class="btn-secondary" style="padding:6px 16px;border-radius:8px;font-size:12px;cursor:pointer;background:var(--bg4);color:var(--text2);border:1px solid var(--border2)" onclick="adminLogout()">Logout</button>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-stat"><div class="a-val" id="a-stat1">0</div><div class="a-lbl">Tests Completed</div></div>
+      <div class="admin-stat"><div class="a-val" id="a-stat2">0</div><div class="a-lbl">Updates Posted</div></div>
+    </div>
+    <div class="admin-panel">
+      <h3>&#128226; Post Announcement</h3>
+      <div class="form-group"><label>Title</label><input type="text" id="ann-title" placeholder="Announcement title"></div>
+      <div class="form-group"><label>Message</label><textarea id="ann-body" placeholder="Write your announcement..."></textarea></div>
+      <div class="form-group"><label>Type</label>
+        <select id="ann-type">
+          <option value="info">Info</option>
+          <option value="urgent">Urgent</option>
+          <option value="result">Result</option>
+        </select>
+      </div>
+      <button class="btn-full btn-primary" onclick="postAnnouncement()">Post Announcement</button>
+      <div class="success-msg" id="ann-success">&#10003; Announcement posted!</div>
+    </div>
+    <div class="admin-panel">
+      <h3>&#128197; Update Test Status</h3>
+      <div class="form-group"><label>Test</label>
+        <select id="admin-test-sel" style="margin-bottom:0">
+          <option value="0">Test 01 — Advanced Accounting</option>
+          <option value="1">Test 02 — Corporate & Other Laws</option>
+          <option value="2">Test 03 — Taxation Section A</option>
+          <option value="3">Test 04 — Advanced Accounting</option>
+          <option value="4">Test 05 — Corporate & Other Laws</option>
+          <option value="5">Test 06 — Taxation Section A</option>
+          <option value="6">Test 07 — Advanced Accounting</option>
+          <option value="7">Test 08 — Corporate & Other Laws</option>
+          <option value="8">Test 09 — Taxation Section A</option>
+          <option value="9">Test 10 — Cost & Management A/c</option>
+          <option value="10">Test 11 — Auditing & Ethics</option>
+          <option value="11">Test 12 — GST</option>
+          <option value="12">Test 13 — Cost & Management A/c</option>
+          <option value="13">Test 14 — Auditing & Ethics</option>
+          <option value="14">Test 15 — GST</option>
+          <option value="15">Test 16 — Cost & Management A/c</option>
+          <option value="16">Test 17 — Auditing & Ethics</option>
+          <option value="17">Test 18 — GST</option>
+          <option value="18">Test 19 — Financial Management</option>
+          <option value="19">Test 20 — Corporate & Other Laws</option>
+          <option value="20">Test 21 — Strategic Management</option>
+          <option value="21">Test 22 — Financial Management</option>
+          <option value="22">Test 23 — Auditing & Tax Wrap</option>
+          <option value="23">Test 24 — Strategic Management</option>
+          <option value="24">Test 25 — Group 1 Mega Mock</option>
+          <option value="25">Test 26 — Group 2 Mega Mock</option>
+          <option value="26">Test 27 — Grand Final</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Status</label>
+        <select id="admin-status-sel">
+          <option value="pending">Pending</option>
+          <option value="today">Today</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <button class="btn-full btn-primary" onclick="updateTestStatus()">Update Status</button>
+      <div class="success-msg" id="status-success">&#10003; Status updated!</div>
+    </div>
+    <div class="admin-panel">
+      <h3>&#128465; Manage Updates</h3>
+      <div id="admin-updates-list" style="font-size:13px;color:var(--text2)">No updates yet.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASS = "cahub2025";
+
+const plannerData = [
+  {phase:"Phase 1",week:1,id:"01",day:"Tuesday",subject:"Advanced Accounting",topics:"Intro to AS, Framework, Presentation & Disclosure AS (AS 1,3,17,18,20,24)"},
+  {phase:"Phase 1",week:1,id:"02",day:"Sunday",subject:"Corporate & Other Laws",topics:"Company Law Mod 1: Preliminary, Incorporation, Prospectus, Share Capital & Debentures (Ch 1–4)"},
+  {phase:"Phase 1",week:2,id:"03",day:"Tuesday",subject:"Taxation (Section A)",topics:"Income Tax: Basic Concepts, Residential Status, Salaries & House Property"},
+  {phase:"Phase 1",week:2,id:"04",day:"Sunday",subject:"Advanced Accounting",topics:"Asset-based AS (AS 2,10,13,16,19,26,28)"},
+  {phase:"Phase 1",week:3,id:"05",day:"Tuesday",subject:"Corporate & Other Laws",topics:"Company Law Mod 1 & 2: Deposits, Charges, Management & Administration, Dividend (Ch 5–8)"},
+  {phase:"Phase 1",week:3,id:"06",day:"Sunday",subject:"Taxation (Section A)",topics:"Income Tax: PGBP and Capital Gains"},
+  {phase:"Phase 1",week:4,id:"07",day:"Tuesday",subject:"Advanced Accounting",topics:"Liability-based & Special Item AS (AS 4,5,9,11,12,14,22,29) + Applicability of AS"},
+  {phase:"Phase 1",week:4,id:"08",day:"Sunday",subject:"Corporate & Other Laws",topics:"Accounts of Companies, Audit & Auditors, Companies Inc. Outside India, LLP Act (Ch 9–12)"},
+  {phase:"Phase 2",week:5,id:"09",day:"Tuesday",subject:"Taxation (Section A)",topics:"Income Tax: Other Sources, Clubbing, Set-off & Carry Forward, Deductions from GTI"},
+  {phase:"Phase 2",week:5,id:"10",day:"Sunday",subject:"Cost & Management A/c",topics:"Intro to Costing, Material Cost, Employee Cost, Overheads, ABC"},
+  {phase:"Phase 2",week:6,id:"11",day:"Tuesday",subject:"Auditing & Ethics",topics:"Nature & Scope of Audit, Strategy, Planning, Risk Assessment & Internal Control (Ch 1–3)"},
+  {phase:"Phase 2",week:6,id:"12",day:"Sunday",subject:"Taxation (Section B)",topics:"GST Intro, Supply under GST, Charge of GST, Place & Time of Supply"},
+  {phase:"Phase 2",week:7,id:"13",day:"Tuesday",subject:"Cost & Management A/c",topics:"Cost Sheet, Cost Accounting Systems, Unit/Batch Costing, Job Costing"},
+  {phase:"Phase 2",week:7,id:"14",day:"Sunday",subject:"Auditing & Ethics",topics:"Audit Evidence, Audit Documentation, Audit of Financial Statement Items (Ch 4–6)"},
+  {phase:"Phase 2",week:8,id:"15",day:"Tuesday",subject:"Taxation (Section B)",topics:"GST: Value of Supply and Input Tax Credit (ITC) — High Weightage"},
+  {phase:"Phase 2",week:8,id:"16",day:"Sunday",subject:"Cost & Management A/c",topics:"Process & Operation Costing, Joint & By-Products, Service Costing"},
+  {phase:"Phase 2",week:9,id:"17",day:"Tuesday",subject:"Auditing & Ethics",topics:"Completion & Review, Audit Report, Special Features of Auditing (Ch 7–9)"},
+  {phase:"Phase 2",week:9,id:"18",day:"Sunday",subject:"Taxation (Section B)",topics:"GST: Registration, Tax Invoice, Accounts/Records, E-Way Bill, Payment of Tax"},
+  {phase:"Phase 3",week:10,id:"19",day:"Tuesday",subject:"Financial Management",topics:"Scope of FM, Types of Financing, Ratio Analysis, Cost of Capital, Capital Structure, Leverages"},
+  {phase:"Phase 3",week:10,id:"20",day:"Sunday",subject:"Corporate & Other Laws",topics:"General Clauses Act, Interpretation of Statutes, FEMA"},
+  {phase:"Phase 3",week:11,id:"21",day:"Tuesday",subject:"Strategic Management",topics:"Introduction to SM, Strategic Analysis — External & Internal Environment (Ch 1–3)"},
+  {phase:"Phase 3",week:11,id:"22",day:"Sunday",subject:"Financial Management",topics:"Investment Decisions (Capital Budgeting), Dividend Decisions, Working Capital Management"},
+  {phase:"Phase 3",week:12,id:"23",day:"Tuesday",subject:"Auditing & Tax Wrap",topics:"Audit of Banks, Ethics, Terms of Engagement + TDS/TCS & Return Filing"},
+  {phase:"Phase 3",week:12,id:"24",day:"Sunday",subject:"Strategic Management",topics:"Strategic Choices, Strategy Implementation & Evaluation (Ch 4–5)"},
+  {phase:"Phase 4",week:13,id:"25",day:"Tuesday",subject:"Group 1 Mega Mock",topics:"Advanced Accounting, Law, and Taxation — 50–100% Full Syllabus Cumulative"},
+  {phase:"Phase 4",week:13,id:"26",day:"Sunday",subject:"Group 2 Mega Mock",topics:"Costing, Auditing, and FM-SM — 50–100% Full Syllabus Cumulative"},
+  {phase:"Phase 4",week:14,id:"27",day:"Tuesday",subject:"All 6 Subjects — Grand Final",topics:"Ultimate MCQ & Case Study: 30% Objective Component Drill for all 6 subjects"},
+];
+
+let testStatuses = JSON.parse(localStorage.getItem('ca_statuses')||'{}');
+let announcements = JSON.parse(localStorage.getItem('ca_announcements')||'[]');
+let updates = JSON.parse(localStorage.getItem('ca_updates')||'[]');
+
+function phaseClass(p){return{Phase1:'p1',Phase2:'p2',Phase3:'p3',Phase4:'p4'}[p.replace(' ','')]||'p1'}
+
+function renderPlanner(){
+  const tbody = document.getElementById('planner-body');
+  tbody.innerHTML = '';
+  plannerData.forEach((t,i)=>{
+    const st = testStatuses[i]||'pending';
+    const stClass = st==='done'?'s-done':st==='today'?'s-today':'s-pending';
+    const stLabel = st==='done'?'Done':st==='today'?'Today':'Pending';
+    const pc = phaseClass(t.phase);
+    tbody.innerHTML += `<tr>
+      <td><span class="phase-tag ${pc}">${t.phase}</span></td>
+      <td style="font-weight:600;color:var(--text2)">Wk ${t.week}</td>
+      <td style="font-weight:700;color:var(--accent)">Test ${t.id}</td>
+      <td><span class="day-badge">${t.day}</span></td>
+      <td style="font-weight:600">${t.subject}</td>
+      <td style="color:var(--text2);font-size:12px;max-width:300px">${t.topics}</td>
+      <td><span class="status-pill ${stClass}">${stLabel}</span></td>
+    </tr>`;
+  });
+  const done = Object.values(testStatuses).filter(s=>s==='done').length;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('a-stat1').textContent = done;
+}
+
+function renderAnnouncements(){
+  const allAnns = [...announcements];
+  if(allAnns.length===0) return;
+  const container = document.getElementById('home-announcements');
+  const typeMap = {info:'badge-info',urgent:'badge-urgent',result:'badge-result'};
+  let html = '';
+  allAnns.reverse().forEach(a=>{
+    html += `<div class="announcement-card">
+      <div class="ann-top"><div class="ann-title">${a.title}</div><div class="ann-badge ${typeMap[a.type]||'badge-info'}">${a.type}</div></div>
+      <div class="ann-body">${a.body}</div>
+      <div class="ann-footer"><span>&#128197; ${a.date}</span><span>Admin</span></div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function renderUpdates(){
+  const feed = document.getElementById('updates-feed');
+  const colors = ['linear-gradient(135deg,#4f7cff,#7c5cff)','linear-gradient(135deg,#22c97a,#0aab6e)','linear-gradient(135deg,#f59e0b,#d97706)','linear-gradient(135deg,#ef4444,#b91c1c)','linear-gradient(135deg,#a78bfa,#7c3aed)'];
+  if(updates.length===0){
+    feed.innerHTML=`<div class="empty"><div class="empty-icon">&#128221;</div><p>No updates yet. Post your first test score!</p></div>`;
+    return;
+  }
+  let html = '';
+  [...updates].reverse().forEach((u,i)=>{
+    const initials = u.name.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
+    const bg = colors[i%colors.length];
+    const score = parseFloat(u.score);
+    let scoreClass = 'score-mid', arrow = '&#9654;';
+    if(!isNaN(score)){scoreClass=score>=70?'score-high':score<50?'score-low':'score-mid'; arrow=score>=70?'&#9650;':score<50?'&#9660;':'&#9654;';}
+    html += `<div class="update-card">
+      <div class="update-avatar" style="background:${bg}">${initials}</div>
+      <div class="update-body">
+        <div class="update-header"><span class="update-name">${u.name}</span><span class="update-test">${u.test.split('—')[0].trim()}</span><span class="update-time">${u.date}</span></div>
+        <div class="update-text">${u.note||'Completed the test.'}</div>
+        ${u.score?`<div class="score-pill ${scoreClass}">${arrow} ${u.score}</div>`:''}
+      </div>
+    </div>`;
+  });
+  feed.innerHTML = html;
+  document.getElementById('a-stat2').textContent = updates.length;
+}
+
+function renderScores(){
+  const board = document.getElementById('scores-board');
+  if(updates.length===0){board.innerHTML=`<div class="empty"><div class="empty-icon">&#128202;</div><p>No scores yet.</p></div>`;return;}
+  let html=`<div class="planner-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Test</th><th>Score</th><th>Date</th></tr></thead><tbody>`;
+  [...updates].reverse().forEach((u,i)=>{
+    const score = parseFloat(u.score);
+    const stClass = !isNaN(score)?(score>=70?'score-high':score<50?'score-low':'score-mid'):'';
+    html+=`<tr><td style="color:var(--text2)">${i+1}</td><td style="font-weight:600">${u.name}</td><td style="color:var(--text2);font-size:12px">${u.test.split('—')[0].trim()}</td><td><span class="score-pill ${stClass}" style="font-size:12px">${u.score||'—'}</span></td><td style="color:var(--text2);font-size:12px">${u.date}</td></tr>`;
+  });
+  html+=`</tbody></table></div>`;
+  board.innerHTML=html;
+}
+
+function postUpdate(){
+  const name=document.getElementById('upd-name').value.trim();
+  const test=document.getElementById('upd-test').value;
+  const score=document.getElementById('upd-score').value.trim();
+  const note=document.getElementById('upd-note').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  updates.push({name,test,score,note,date:today});
+  localStorage.setItem('ca_updates',JSON.stringify(updates));
+  document.getElementById('upd-name').value='';
+  document.getElementById('upd-score').value='';
+  document.getElementById('upd-note').value='';
+  const msg=document.getElementById('upd-success');
+  msg.style.display='block';setTimeout(()=>msg.style.display='none',2500);
+  renderUpdates();renderScores();
+}
+
+function postAnnouncement(){
+  const title=document.getElementById('ann-title').value.trim();
+  const body=document.getElementById('ann-body').value.trim();
+  const type=document.getElementById('ann-type').value;
+  if(!title||!body){alert('Fill in title and message.');return;}
+  const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  announcements.push({title,body,type,date:today});
+  localStorage.setItem('ca_announcements',JSON.stringify(announcements));
+  document.getElementById('ann-title').value='';
+  document.getElementById('ann-body').value='';
+  const msg=document.getElementById('ann-success');
+  msg.style.display='block';setTimeout(()=>msg.style.display='none',2500);
+  renderAnnouncements();
+}
+
+function updateTestStatus(){
+  const idx=document.getElementById('admin-test-sel').value;
+  const status=document.getElementById('admin-status-sel').value;
+  testStatuses[idx]=status;
+  localStorage.setItem('ca_statuses',JSON.stringify(testStatuses));
+  const msg=document.getElementById('status-success');
+  msg.style.display='block';setTimeout(()=>msg.style.display='none',2500);
+  renderPlanner();
+}
+
+function adminLogin(){
+  const pass=document.getElementById('admin-pass').value;
+  if(pass===ADMIN_PASS){
+    document.getElementById('admin-login-wrap').style.display='none';
+    document.getElementById('admin-panel-wrap').style.display='block';
+    document.getElementById('login-err').style.display='none';
+    renderAdminUpdates();
+  } else {
+    document.getElementById('login-err').style.display='block';
+  }
+}
+function adminLogout(){
+  document.getElementById('admin-login-wrap').style.display='block';
+  document.getElementById('admin-panel-wrap').style.display='none';
+  document.getElementById('admin-pass').value='';
+}
+function renderAdminUpdates(){
+  const el=document.getElementById('admin-updates-list');
+  if(updates.length===0){el.textContent='No updates yet.';return;}
+  el.innerHTML=[...updates].reverse().map((u,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><span>${u.name} — ${u.test.split('—')[0].trim()} — <b>${u.score||'no score'}</b></span><span style="font-size:11px;color:var(--text3)">${u.date}</span></div>`).join('');
+}
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el&&el.classList.contains('nav-link')) el.classList.add('active');
+  if(id==='admin'){document.getElementById('admin-login-wrap').style.display='block';document.getElementById('admin-panel-wrap').style.display='none';}
+}
+
+renderPlanner();renderAnnouncements();renderUpdates();renderScores();
+</script>
+</body>
+</html>
